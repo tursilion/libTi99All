@@ -55,6 +55,6 @@ unsigned char dsr_setpath(const char *szPath, unsigned int len, unsigned int vdp
 }
 
 #else 
-unsigned char dsr_setpath(const char *szPath, unsigned int vdp) { }
+unsigned char dsr_setpath(const char *szPath, unsigned int len, unsigned int vdp) { }
 
 #endif

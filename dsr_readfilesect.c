@@ -43,6 +43,6 @@ unsigned char readfilesect(const char *szPath, unsigned int vdppath, unsigned in
 }
 
 #else 
-unsigned char readfilesect(const char *szPath, unsigned int vdp, unsigned int start, unsigned int count, char *buf) { return DSR_ERR_DSRNOTFOUND; }
+unsigned char readfilesect(const char *szPath, unsigned int vdp, unsigned int vdpdata, unsigned int start, unsigned int count, char *buf) { return DSR_ERR_DSRNOTFOUND; }
 
 #endif

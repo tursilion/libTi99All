@@ -44,6 +44,6 @@ unsigned char writefilesect(const char *szPath, unsigned int vdppath, unsigned i
 }
 
 #else 
-unsigned char writefilesect(const char *szPath, unsigned int vdp) { return DSR_ERR_DSRNOTFOUND; }
+unsigned char writefilesect(const char *szPath, unsigned int vdppath, unsigned int vdpdata, unsigned int start, unsigned int count, char *buf) { return DSR_ERR_DSRNOTFOUND; }
 
 #endif

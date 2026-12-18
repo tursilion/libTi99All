@@ -11,11 +11,12 @@ void bm_clearhlinefast(unsigned int x0, unsigned int y0, unsigned int x1) {
 	// Calculate the starting address
 //	unsigned int addr = (8 * (x0/8)) + (256 * (y0/8)) + (y0%8) + gPattern;
 	unsigned int addr = ((x0>>3)<<3) + ((y0>>3)<<8) + (y0&0x07) + gPattern;
-
+    unsigned char bits;
+    
 	// do first byte
 	if (x0&0x07) {
 		VDP_SET_ADDRESS(addr);
-		unsigned char bits = VDPRD();
+		bits = VDPRD();
 		bits &= masks[x0&0x07];
 		VDP_SET_ADDRESS_WRITE(addr);
 		VDPWD(bits);
@@ -35,7 +36,7 @@ void bm_clearhlinefast(unsigned int x0, unsigned int y0, unsigned int x1) {
 	// do last byte
 	if (range) {
 		VDP_SET_ADDRESS(addr);
-		unsigned char bits = VDPRD();
+		bits = VDPRD();
 		bits &= ~masks[range];
 		VDP_SET_ADDRESS_WRITE(addr);
 		VDPWD(bits);

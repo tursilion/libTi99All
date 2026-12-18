@@ -329,7 +329,7 @@ extern unsigned char VDP_REG1_KSCAN_MIRROR;
 // IMPORTANT! The VDP interrupt ENABLE bit (VDPR1 bit 0x20) must be set, or the VDP won't send the NMI to the CPU!
 extern volatile unsigned char vdpLimi;
 #define VDPSTCRU() (vdpLimi&0x80)
-#define VDP_WAIT_VBLANK_CRU	  while (VDPSTCRU == 0) { }
+#define VDP_WAIT_VBLANK_CRU	  while (VDPSTCRU() == 0) { }
 
 #define VDP_CLEAR_VBLANK { vdpLimi = 0; VDP_STATUS_MIRROR = VDPST(); }    // has to force to 0 to clear any pending unprocessed int
 
